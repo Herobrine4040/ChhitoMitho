@@ -1,6 +1,8 @@
 export type Role = 'customer' | 'shop_owner' | 'admin';
 export type VerificationStatus = 'pending' | 'approved';
 export type OrderStatus = 'Pending' | 'Accepted' | 'Preparing' | 'Out for Delivery' | 'Delivered';
+export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
+export type PaymentMethod = 'cod' | 'esewa';
 
 export interface User {
   id: string;
@@ -28,6 +30,7 @@ export interface MenuItem {
   price: number;
   image?: string;
   shop_id: string;
+  is_available: boolean;
   created_at: string;
 }
 
@@ -46,6 +49,27 @@ export interface Order {
   subtotal: number;
   platform_fee: number;
   total: number;
+  payment_method: PaymentMethod;
   status: OrderStatus;
   created_at: string;
+}
+
+export interface ShopApplication {
+  id: string;
+  user_id: string;
+  shop_name: string;
+  owner_name: string;
+  phone: string;
+  address: string;
+  shop_image?: string;
+  status: ApplicationStatus;
+  admin_notes?: string;
+  submitted_at: string;
+  reviewed_at?: string;
+}
+
+export interface AuthState {
+  user: User | null;
+  role: Role | null;
+  loading: boolean;
 }
