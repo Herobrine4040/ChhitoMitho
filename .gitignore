@@ -1,0 +1,43 @@
+# Dependencies (never commit these)
+node_modules/
+
+# Environment variable files (SECRET - never commit!)
+.env
+.env.local
+.env.*.local
+
+# Expo / EAS
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Build outputs
+web/dist/
+
+# Native mobile build artifacts
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.kotlin/
+*.orig.*
+
+# Metro bundler
+.metro-health-check*
+
+# Debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE folders
+.vscode/
