@@ -1,4 +1,4 @@
-import { initSupabase } from '../../shared-configs/supabaseClient.js';
+import { initSupabase } from '@shared/supabaseClient.js';
 
 // Web uses VITE_ prefixed environment variables
 const supabase = initSupabase(

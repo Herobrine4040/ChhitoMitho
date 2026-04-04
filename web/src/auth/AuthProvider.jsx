@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChange, signOut as authSignOut } from '../../../shared-configs/authHelpers.js';
+import { onAuthStateChange, signOut as authSignOut } from '@shared/authHelpers.js';
 
 const AuthContext = createContext(null);
 

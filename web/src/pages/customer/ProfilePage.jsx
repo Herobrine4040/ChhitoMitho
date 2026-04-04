@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthProvider.jsx';
-import { getUserProfile, updateUserProfile } from '../../../../shared-configs/authHelpers.js';
-import { SHOP_APPLICATION_FIELDS } from '../../../../shared-configs/shopApplicationFields.js';
+import { getUserProfile, updateUserProfile } from '@shared/authHelpers.js';
+import { SHOP_APPLICATION_FIELDS } from '@shared/shopApplicationFields.js';
+import { initSupabase } from '@shared/supabaseClient.js';
 import supabase from '../../lib/supabase.js';
 
 export default function ProfilePage() {
