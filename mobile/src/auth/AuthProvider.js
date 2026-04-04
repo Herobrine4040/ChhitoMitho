@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChange, signOut as authSignOut } from '../../../shared-configs/authHelpers.js';
+import { registerForPushNotificationsAsync } from '../lib/NotificationHelper';
+import supabase from '../lib/supabase';
 
 const AuthContext = createContext(null);
 
@@ -10,10 +12,18 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     // Subscribe to auth state changes
-    const unsubscribe = onAuthStateChange((authUser, authRole) => {
+    const unsubscribe = onAuthStateChange(async (authUser, authRole) => {
       setUser(authUser);
       setRole(authRole);
       setLoading(false);
+
+      if (authUser) {
+        // Register push token when user is logged in
+        const token = await registerForPushNotificationsAsync();
+        if (token) {
+          await supabase.from('users').update({ push_token: token }).eq('id', authUser.id);
+        }
+      }
     });
 
     return unsubscribe;

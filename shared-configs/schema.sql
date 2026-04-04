@@ -18,6 +18,7 @@ CREATE TABLE public.users (
   phone TEXT,
   address TEXT,
   role user_role NOT NULL DEFAULT 'customer',
+  push_token TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
